@@ -24,7 +24,7 @@ COMPOSE_PROJECT = None  # looked up from Portainer at startup
 # Where gluetun saves PIA's forwarded port; it's only valid for the old server
 SAVED_PORT_FILE = "/gluetun/piaportforward.json"
 
-FORCE_MANUAL_RUN = os.environ["FORCE_MANUAL_RUN"]
+FORCE_MANUAL_RUN = os.getenv("FORCE_MANUAL_RUN", "false")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 log = logging.getLogger()
