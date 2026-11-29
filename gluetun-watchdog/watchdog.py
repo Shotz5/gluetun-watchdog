@@ -24,6 +24,8 @@ COMPOSE_PROJECT = None  # looked up from Portainer at startup
 # Where gluetun saves PIA's forwarded port; it's only valid for the old server
 SAVED_PORT_FILE = "/gluetun/piaportforward.json"
 
+FORCE_MANUAL_RUN = os.environ["FORCE_MANUAL_RUN"]
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 log = logging.getLogger()
 docker_client = docker.from_env()
@@ -155,7 +157,7 @@ def main():
         bad_checks = bad_checks + 1 if gluetun_is_unhealthy() else 0
         cooled_down = time.time() - last_recovery >= COOLDOWN
 
-        if bad_checks >= BAD_CHECKS_BEFORE_ACTING and cooled_down:
+        if (bad_checks >= BAD_CHECKS_BEFORE_ACTING and cooled_down) or FORCE_MANUAL_RUN == "true":
             log.info("gluetun has been unhealthy for %d checks", bad_checks)
             try:
                 recover()
