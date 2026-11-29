@@ -153,6 +153,7 @@ def main():
     bad_checks = 0
     last_recovery = 0
 
+    log.info("Force manual run status: %s", FORCE_MANUAL_RUN)
     while True:
         bad_checks = bad_checks + 1 if gluetun_is_unhealthy() else 0
         cooled_down = time.time() - last_recovery >= COOLDOWN
